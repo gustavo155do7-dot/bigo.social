@@ -1,13 +1,15 @@
-
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>Bigode Social • Rede Premium</title>
+  <title>Bigodes777 • Banco Digital Fictício (Demonstração)</title>
+  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Google Fonts Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- ApexCharts para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
   <style>
     * {
       margin: 0;
@@ -17,601 +19,608 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #0F0F0F;
-      color: #f1f1f1;
-      display: flex;
-      height: 100vh;
-      overflow: hidden;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
     }
 
     :root {
-      --bg-primary: #0F0F0F;
-      --bg-secondary: #1C1C1C;
-      --bg-tertiary: #2E2E2E;
-      --text-primary: #FFFFFF;
-      --text-secondary: #AAAAAA;
-      --border-color: #2E2E2E;
-      --story-gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      --roxo: #820AD1;
+      --roxo-hover: #6f0ab5;
+      --bg-dark: #0a0a0a;
+      --card-dark: #1a1a1a;
+      --border-dark: #2a2a2a;
+      --text-light: #f5f5f5;
+      --text-muted: #a0a0a0;
+      --white: #ffffff;
     }
 
-    .sidebar {
-      width: 260px;
-      min-width: 260px;
-      height: 100vh;
-      background-color: #0F0F0F;
-      border-right: 1px solid #2E2E2E;
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1rem;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 50;
-      transition: transform 0.3s;
+    body.light-mode {
+      background: #f2f2f2;
+      color: #1a1a1a;
+      --bg-dark: #ffffff;
+      --card-dark: #ffffff;
+      --border-dark: #e0e0e0;
+      --text-light: #1a1a1a;
+      --text-muted: #666;
     }
 
-    .logo {
-      font-size: 1.7rem;
-      font-weight: 700;
-      margin-bottom: 2rem;
-      padding-left: 0.75rem;
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Aviso global */
+    .global-warning {
+      background: #820AD1;
       color: white;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* Navegação */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--card-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--roxo);
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
-    .logo i {
-      font-size: 2rem;
-      background: var(--story-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .nav-menu {
+    .nav-btns {
       display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      flex: 1;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
       gap: 1rem;
-      padding: 0.8rem 0.75rem;
+    }
+    .btn {
+      padding: 0.7rem 1.5rem;
       border-radius: 2rem;
-      color: #FFFFFF;
-      font-weight: 500;
-      transition: 0.2s;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 0.95rem;
-      background: none;
       border: none;
       font-family: inherit;
+      transition: all 0.2s;
+      font-size: 0.9rem;
     }
-    .nav-item i {
-      font-size: 1.4rem;
-      width: 24px;
+    .btn-primary {
+      background: var(--roxo);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--roxo-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(130,10,209,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--roxo);
+      border: 2px solid var(--roxo);
+    }
+    .btn-outline:hover {
+      background: var(--roxo);
+      color: white;
+    }
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-dark);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Landing */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 3rem 0;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--roxo);
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin: 1rem 0;
+    }
+    .mockup-phone {
+      background: #1a1a1a;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 2px solid #2a2a2a;
+      width: 280px;
       text-align: center;
     }
-    .nav-item:hover {
-      background-color: #1C1C1C;
-    }
-    .nav-item.active {
-      font-weight: 600;
-      background-color: #1C1C1C;
-    }
-    .create-btn {
-      background: white;
-      color: #0F0F0F;
-      font-weight: 600;
-      justify-content: center;
-      margin-top: 0.5rem;
-      border-radius: 2rem;
-      padding: 0.9rem;
-    }
-    .create-btn:hover {
-      background: #e0e0e0;
+    .mockup-screen {
+      background: #0a0a0a;
+      border-radius: 1rem;
+      padding: 2rem;
+      color: var(--roxo);
     }
 
-    .main-content {
-      margin-left: 260px;
-      flex: 1;
-      height: 100vh;
-      overflow-y: auto;
-      background-color: #0F0F0F;
-      scrollbar-width: thin;
-      scrollbar-color: #2E2E2E #0F0F0F;
-      padding-bottom: 2rem;
+    /* Grid features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
     }
 
-    .stories-container {
+    /* Dashboard layout */
+    .dashboard {
       display: flex;
-      gap: 1rem;
-      padding: 1.5rem 1.5rem 0.5rem;
-      overflow-x: auto;
-      background: #0F0F0F;
-      margin-top: 0.5rem;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
-    .story-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      cursor: pointer;
+    .sidebar-menu {
+      width: 240px;
+      background: var(--card-dark);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border-dark);
     }
-    .story-ring {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: var(--story-gradient);
-      padding: 2.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .story-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #2E2E2E;
-      border: 2px solid #0F0F0F;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 1.5rem;
-      overflow: hidden;
-    }
-    .story-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .feed {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 1rem 1rem 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.8rem;
-    }
-
-    .post-card {
-      background: #1C1C1C;
-      border-radius: 1.25rem;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-      border: 1px solid #2E2E2E;
-    }
-    .post-header {
-      display: flex;
-      align-items: center;
+    .sidebar-menu .menu-item {
       padding: 0.8rem 1rem;
-      gap: 0.75rem;
-    }
-    .post-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #2E2E2E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .post-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .post-image {
-      width: 100%;
-      aspect-ratio: 1/1;
-      background: #2E2E2E;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      color: #555;
-    }
-    .post-actions {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.7rem 1rem;
-      font-size: 1.4rem;
-    }
-    .post-actions i {
-      margin-right: 1rem;
+      border-radius: 1rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.3rem;
+      transition: 0.2s;
+    }
+    .menu-item:hover, .menu-item.active {
+      background: var(--roxo);
+      color: white;
+    }
+    .main-panel {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .virtual-card {
+      background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      color: white;
+      border: 1px solid var(--roxo);
+    }
+
+    .balance-display {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--roxo);
+    }
+
+    /* Formulários */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: #0a0a0a;
+      border: 1px solid var(--border-dark);
+      border-radius: 0.8rem;
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 1rem;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .search-bar {
-      background: #1C1C1C;
-      border: 1px solid #2E2E2E;
-      border-radius: 2rem;
-      padding: 0.6rem 1rem;
-      color: white;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin: 0 1rem 1rem;
+    .fade-in {
+      animation: fadeIn 0.4s ease;
     }
-    .search-bar input {
-      background: transparent;
-      border: none;
-      color: white;
-      width: 100%;
-      outline: none;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-    }
-    .modal {
-      background: #1C1C1C;
-      padding: 2rem;
-      border-radius: 1.5rem;
-      width: 90%;
-      max-width: 400px;
-      color: white;
-      border: 1px solid #2E2E2E;
-    }
-    .modal input, .modal textarea {
-      width: 100%;
-      margin: 0.5rem 0 1rem;
-      padding: 0.8rem;
-      background: #0F0F0F;
-      border: 1px solid #2E2E2E;
-      border-radius: 0.8rem;
-      color: white;
-      font-family: inherit;
-    }
-    .modal button {
-      background: white;
-      color: #0F0F0F;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 2rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .follow-btn {
-      background: white;
-      color: #0F0F0F;
-      border: none;
-      padding: 0.4rem 1.2rem;
-      border-radius: 2rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .following-btn {
-      background: #2E2E2E;
-      color: white;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @media (max-width: 768px) {
-      .sidebar { transform: translateX(-100%); width: 240px; }
-      .main-content { margin-left: 0; }
-      .mobile-nav {
-        display: flex;
-        position: fixed;
-        bottom: 0; left: 0; right: 0;
-        background: #1C1C1C;
-        justify-content: space-around;
-        padding: 0.7rem;
-        border-top: 1px solid #2E2E2E;
-        z-index: 80;
-      }
+      .hero { flex-direction: column; text-align: center; }
+      .dashboard { flex-direction: column; }
+      .sidebar-menu { width: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem; }
     }
-    .mobile-nav { display: none; }
+
+    .chart-container {
+      background: var(--card-dark);
+      border-radius: 1.5rem;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
   </style>
 </head>
 <body>
-  <aside class="sidebar" id="sidebar">
-    <div class="logo"><i class="fas fa-mustache"></i> Bigode Social</div>
-    <nav class="nav-menu">
-      <div class="nav-item active" data-view="feed"><i class="fas fa-home"></i> Página Inicial</div>
-      <div class="nav-item" data-view="explore"><i class="fas fa-compass"></i> Explorar</div>
-      <div class="nav-item" data-view="reels"><i class="fas fa-play-circle"></i> Reels</div>
-      <div class="nav-item" data-view="messages"><i class="fas fa-paper-plane"></i> Mensagens</div>
-      <div class="nav-item" data-view="profile"><i class="fas fa-user"></i> Perfil</div>
-      <div class="nav-item" id="editProfileBtn"><i class="fas fa-user-edit"></i> Editar Perfil</div>
-      <div class="nav-item create-btn" id="createPostBtn"><i class="fas fa-plus-circle"></i> Criar publicação</div>
-    </nav>
-  </aside>
+  <div class="global-warning">
+    ⚠️ Este sistema é apenas uma demonstração ilustrativa. Nenhum saldo representa dinheiro real e nenhuma operação possui valor financeiro.
+  </div>
 
-  <main class="main-content" id="mainContent">
-    <div class="stories-container">
-      <div class="story-item"><div class="story-ring"><div class="story-img" id="myStoryAvatar"><i class="fas fa-user"></i></div></div><span class="story-username">Seu story</span></div>
+  <div id="app">
+    <!-- Landing Page -->
+    <div id="landingPage" class="fade-in">
+      <nav class="navbar">
+        <div class="logo"><i class="fas fa-shield-alt"></i> Bigodes777</div>
+        <div class="nav-btns">
+          <button class="btn btn-outline" onclick="navigateTo('login')">Entrar</button>
+          <button class="btn btn-primary" onclick="navigateTo('register')">Criar Conta</button>
+        </div>
+      </nav>
+      <div class="container">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Bigodes777</h1>
+            <p>O banco digital do futuro. Moderno, seguro e totalmente fictício para demonstração.</p>
+            <button class="btn btn-primary" onclick="navigateTo('register')">Abra sua conta grátis</button>
+          </div>
+          <div class="mockup-phone">
+            <div class="mockup-screen">
+              <i class="fas fa-mobile-alt" style="font-size:3rem;"></i>
+              <p style="margin-top:0.5rem;">Painel Bigodes777</p>
+            </div>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="card"><i class="fas fa-bolt" style="color:var(--roxo); font-size:2rem;"></i><h3>Rápido</h3><p>Transações simuladas instantâneas.</p></div>
+          <div class="card"><i class="fas fa-lock" style="color:var(--roxo); font-size:2rem;"></i><h3>Seguro</h3><p>Criptografia fictícia de ponta.</p></div>
+          <div class="card"><i class="fas fa-chart-line" style="color:var(--roxo); font-size:2rem;"></i><h3>Investimentos</h3><p>Simulador de operações.</p></div>
+        </div>
+        <footer style="text-align:center; padding:2rem; color:var(--text-muted);">© Bigodes777 • Demonstração ilustrativa</footer>
+      </div>
     </div>
-    <div id="feedView" class="feed"></div>
-    <div id="exploreView" class="hidden feed" style="display:none; flex-wrap:wrap; gap:0.5rem;"></div>
-    <div id="reelsView" class="hidden" style="display:none;">🎬 Reels</div>
-    <div id="profileView" class="hidden feed" style="display:none;"></div>
-    <div id="messagesView" class="hidden feed" style="display:none;">💬 Mensagens</div>
-  </main>
 
-  <div class="mobile-nav">
-    <div class="nav-item mobile-nav-item" data-view="feed"><i class="fas fa-home"></i></div>
-    <div class="nav-item mobile-nav-item" data-view="explore"><i class="fas fa-compass"></i></div>
-    <div class="nav-item mobile-nav-item" data-view="reels"><i class="fas fa-play-circle"></i></div>
-    <div class="nav-item mobile-nav-item" data-view="messages"><i class="fas fa-paper-plane"></i></div>
-    <div class="nav-item mobile-nav-item" data-view="profile"><i class="fas fa-user"></i></div>
+    <!-- Register -->
+    <div id="registerPage" class="hidden fade-in container" style="max-width:450px; margin-top:3rem;">
+      <div class="card">
+        <h2 style="color:var(--roxo);">Criar Conta</h2>
+        <div class="form-group"><label>Nome</label><input type="text" id="regName" placeholder="Seu nome"></div>
+        <div class="form-group"><label>Usuário</label><input type="text" id="regUser" placeholder="Escolha um usuário"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="email@exemplo.com"></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="regPass"></div>
+        <div class="form-group"><label>Confirmar Senha</label><input type="password" id="regConfirmPass"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="register()">Criar Conta</button>
+        <p style="margin-top:1rem;"><a href="#" onclick="navigateTo('login')" style="color:var(--roxo);">Já tem conta? Entrar</a></p>
+      </div>
+    </div>
+
+    <!-- Login -->
+    <div id="loginPage" class="hidden fade-in container" style="max-width:450px; margin-top:3rem;">
+      <div class="card">
+        <h2 style="color:var(--roxo);">Entrar</h2>
+        <div class="form-group"><label>Usuário ou Email</label><input type="text" id="loginIdentifier"></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="loginPass"></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="login()">Entrar</button>
+        <p style="margin-top:1rem;"><a href="#" onclick="navigateTo('register')" style="color:var(--roxo);">Criar conta</a></p>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="hidden fade-in container">
+      <nav class="navbar">
+        <div class="logo"><i class="fas fa-shield-alt"></i> Bigodes777</div>
+        <div><span id="dashUserName"></span> <button class="btn btn-outline" onclick="logout()">Sair</button></div>
+      </nav>
+      <div class="dashboard" style="margin-top:1rem;">
+        <div class="sidebar-menu" id="sidebarMenu">
+          <div class="menu-item active" data-panel="inicio"><i class="fas fa-home"></i> Início</div>
+          <div class="menu-item" data-panel="carteira"><i class="fas fa-wallet"></i> Carteira</div>
+          <div class="menu-item" data-panel="operacoes"><i class="fas fa-chart-bar"></i> Operações</div>
+          <div class="menu-item" data-panel="historico"><i class="fas fa-history"></i> Histórico</div>
+          <div class="menu-item" data-panel="perfil"><i class="fas fa-user"></i> Perfil</div>
+          <div class="menu-item" data-panel="config"><i class="fas fa-cog"></i> Configurações</div>
+          <div class="menu-item" data-panel="admin" id="adminMenuBtn" style="display:none;"><i class="fas fa-shield-haltered"></i> Admin</div>
+        </div>
+        <div class="main-panel" id="panelContent"></div>
+      </div>
+    </div>
   </div>
 
   <script>
-    (function() {
-      // ----- STORAGE KEYS -----
-      const PROFILE_KEY = 'bigode_profile';
-      const POSTS_KEY = 'bigode_posts';
-      const FOLLOWING_KEY = 'bigode_following';
+    // ---------- STORAGE ----------
+    const USERS_KEY = 'bigodes777_users';
+    const CURRENT_USER_KEY = 'bigodes777_current';
+    const HISTORY_KEY = 'bigodes777_history';
 
-      // ----- DEFAULT PROFILE -----
-      const defaultProfile = {
-        name: 'Usuário Bigode',
-        username: '@bigode_user',
-        bio: 'Bem-vindo ao Bigode Social! 🧔',
-        link: 'https://bigode.social',
+    function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+    function saveUsers(users) { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+    function getCurrentUser() { return JSON.parse(localStorage.getItem(CURRENT_USER_KEY)); }
+    function saveCurrentUser(user) { localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user)); }
+    function getHistory() { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+    function saveHistory(h) { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); }
+
+    // Admin padrão
+    if (!getUsers().some(u => u.role === 'admin')) {
+      const users = getUsers();
+      users.push({
+        id: Date.now(),
+        name: 'Administrador',
+        username: 'admin',
+        email: 'admin@bigodes777.com',
+        password: 'admin123',
+        role: 'admin',
+        balance: 0,
         avatar: '',
-        followers: 0,
-        following: 0
+        blocked: false
+      });
+      saveUsers(users);
+    }
+
+    // ---------- NAVEGAÇÃO ----------
+    function navigateTo(page) {
+      document.querySelectorAll('#app > div').forEach(d => d.classList.add('hidden'));
+      if (page === 'landing') document.getElementById('landingPage').classList.remove('hidden');
+      else if (page === 'register') document.getElementById('registerPage').classList.remove('hidden');
+      else if (page === 'login') document.getElementById('loginPage').classList.remove('hidden');
+      else if (page === 'dashboard') {
+        document.getElementById('dashboardPage').classList.remove('hidden');
+        const user = getCurrentUser();
+        if (user) {
+          document.getElementById('dashUserName').innerText = user.name;
+          document.getElementById('adminMenuBtn').style.display = (user.role === 'admin') ? 'flex' : 'none';
+        }
+        renderPanel('inicio');
+      }
+    }
+
+    // ---------- REGISTRO ----------
+    function register() {
+      const name = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUser').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value;
+      const confirm = document.getElementById('regConfirmPass').value;
+      if (!name || !username || !email || !pass) return alert('Preencha todos os campos.');
+      if (pass !== confirm) return alert('Senhas não conferem.');
+      const users = getUsers();
+      if (users.find(u => u.username === username || u.email === email)) return alert('Usuário ou email já existe.');
+      const newUser = {
+        id: Date.now(),
+        name, username, email, password: pass,
+        role: 'user', balance: 0, avatar: '', blocked: false
       };
+      users.push(newUser);
+      saveUsers(users);
+      alert('Conta criada! Saldo fictício: R$ 0,00');
+      navigateTo('login');
+    }
 
-      // ----- LOAD / SAVE -----
-      function loadProfile() {
-        return JSON.parse(localStorage.getItem(PROFILE_KEY)) || {...defaultProfile};
-      }
-      function saveProfile(p) {
-        localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
-      }
-      function loadPosts() {
-        return JSON.parse(localStorage.getItem(POSTS_KEY)) || [];
-      }
-      function savePosts(posts) {
-        localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
-      }
-      function loadFollowing() {
-        return JSON.parse(localStorage.getItem(FOLLOWING_KEY)) || [];
-      }
-      function saveFollowing(list) {
-        localStorage.setItem(FOLLOWING_KEY, JSON.stringify(list));
-      }
+    // ---------- LOGIN ----------
+    function login() {
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const users = getUsers();
+      const user = users.find(u => (u.username === identifier || u.email === identifier) && u.password === pass);
+      if (!user) return alert('Credenciais inválidas.');
+      if (user.blocked) return alert('Usuário bloqueado.');
+      saveCurrentUser(user);
+      navigateTo('dashboard');
+    }
 
-      // ----- SEGUIR / DEIXAR DE SEGUIR -----
-      function isFollowing(username) {
-        return loadFollowing().includes(username);
+    function logout() {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      navigateTo('landing');
+    }
+
+    // ---------- PAINÉIS ----------
+    function renderPanel(panelName) {
+      const user = getCurrentUser();
+      if (!user) return;
+      const content = document.getElementById('panelContent');
+      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+      document.querySelector(`.menu-item[data-panel="${panelName}"]`)?.classList.add('active');
+
+      switch(panelName) {
+        case 'inicio': renderInicio(content, user); break;
+        case 'carteira': renderCarteira(content, user); break;
+        case 'operacoes': renderOperacoes(content); break;
+        case 'historico': renderHistorico(content); break;
+        case 'perfil': renderPerfil(content, user); break;
+        case 'config': renderConfig(content); break;
+        case 'admin': if(user.role==='admin') renderAdmin(content); break;
       }
+    }
 
-      function toggleFollow(username) {
-        let following = loadFollowing();
-        const profile = loadProfile();
-        if (following.includes(username)) {
-          following = following.filter(u => u !== username);
-          profile.following = Math.max(0, profile.following - 1);
-        } else {
-          following.push(username);
-          profile.following += 1;
-        }
-        saveFollowing(following);
-        saveProfile(profile);
-        renderFeed();
-        renderProfileView();
-      }
-
-      // ----- ADICIONAR POST -----
-      function addPost(post) {
-        const posts = loadPosts();
-        posts.unshift(post);
-        savePosts(posts);
-        renderFeed();
-        renderProfileView();
-      }
-
-      // ----- RENDER -----
-      const feedView = document.getElementById('feedView');
-      const profileView = document.getElementById('profileView');
-
-      function escapeHtml(text) {
-        return String(text).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
-      }
-
-      function getAvatarHtml(avatarUrl) {
-        if (avatarUrl && avatarUrl.trim().length > 0) {
-          return `<img src="${escapeHtml(avatarUrl)}" alt="avatar" onerror="this.onerror=null;this.parentElement.innerHTML='<i class=\\'fas fa-user-circle\\'></i>';">`;
-        }
-        return '<i class="fas fa-user-circle"></i>';
-      }
-
-      function renderFeed() {
-        const posts = loadPosts();
-        const profile = loadProfile();
-        if (!posts.length) {
-          feedView.innerHTML = '<div style="color:#aaa; text-align:center; padding:2rem;">Nenhuma publicação ainda.</div>';
-          return;
-        }
-        feedView.innerHTML = posts.map(post => {
-          const following = isFollowing(post.username);
-          const isMe = post.username === profile.username;
-          return `
-            <div class="post-card">
-              <div class="post-header">
-                <div class="post-avatar">${getAvatarHtml(post.avatar || '')}</div>
-                <div class="post-user-info" style="flex:1;">
-                  <div class="post-username">${escapeHtml(post.username)}</div>
-                  <div class="post-location">${escapeHtml(post.location || 'Brasil')}</div>
-                </div>
-                ${isMe ? '' : `<button class="follow-btn ${following ? 'following-btn' : ''}" data-username="${escapeHtml(post.username)}">${following ? 'Seguindo' : 'Seguir'}</button>`}
-              </div>
-              <div class="post-image"><i class="fas fa-image" style="color:#444;"></i></div>
-              <div class="post-actions"><span><i class="far fa-heart"></i><i class="far fa-comment"></i><i class="far fa-paper-plane"></i></span><i class="far fa-bookmark"></i></div>
-              <div class="post-likes">${post.likes || 0} curtidas</div>
-              <div class="post-caption"><strong>${escapeHtml(post.username)}</strong> ${escapeHtml(post.caption)}</div>
-            </div>`;
-        }).join('');
-
-        document.querySelectorAll('.follow-btn').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const username = btn.dataset.username;
-            toggleFollow(username);
-          });
-        });
-      }
-
-      function renderProfileView() {
-        const profile = loadProfile();
-        const posts = loadPosts();
-        const userPosts = posts.filter(p => p.username === profile.username);
-        profileView.innerHTML = `
-          <div style="background:#2E2E2E; height:150px; border-radius:1rem; margin-bottom:1rem;"></div>
-          <div style="width:90px; height:90px; border-radius:50%; margin:-50px auto 0.5rem; border:3px solid #0F0F0F; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#1C1C1C;">
-            ${getAvatarHtml(profile.avatar)}
+    function renderInicio(content, user) {
+      content.innerHTML = `
+        <div class="card fade-in">
+          <h2>Bem-vindo ao Bigodes777, ${user.name}!</h2>
+          <p>Saldo fictício: <span class="balance-display">R$ ${user.balance.toFixed(2)}</span></p>
+          <p style="color:var(--text-muted);">Último acesso: ${new Date().toLocaleString()}</p>
+          <div class="virtual-card" style="margin-top:1rem;">
+            <p>💳 Cartão Virtual Bigodes777</p>
+            <p>**** **** **** 7777</p>
+            <p>Válido até 12/28</p>
           </div>
-          <h2>${escapeHtml(profile.name)}</h2>
-          <p style="color:#aaa;">${escapeHtml(profile.username)}</p>
-          <p>${escapeHtml(profile.bio)}</p>
-          <p><a href="#" style="color:#aaa;">${escapeHtml(profile.link)}</a></p>
-          <div style="display:flex; gap:2rem; justify-content:center; margin:1rem;">
-            <span><strong>${profile.followers}</strong> seguidores</span>
-            <span><strong>${profile.following}</strong> seguindo</span>
-          </div>
-          <div><strong>Publicações (${userPosts.length})</strong></div>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
-            ${userPosts.map(() => `<div style="width:30%; aspect-ratio:1/1; background:#1C1C1C; border-radius:0.5rem; display:flex; align-items:center; justify-content:center;"><i class="fas fa-image"></i></div>`).join('')}
-          </div>
-        `;
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:1rem;">Saldo fictício para demonstração.</p>
+        </div>`;
+    }
+
+    function renderCarteira(content, user) {
+      content.innerHTML = `<div class="card"><h2>Carteira Bigodes777</h2><p>Saldo: R$ ${user.balance.toFixed(2)}</p><p>Nenhuma transação real.</p></div>`;
+    }
+
+    function renderOperacoes(content) {
+      content.innerHTML = `
+        <div class="card fade-in">
+          <h2>Operações Simuladas Bigodes777</h2>
+          <p style="color:var(--text-muted);">Simulador de negociação fictício.</p>
+          <div class="form-group"><label>Ativo Fictício</label><select id="assetSelect"><option>CRZ/USD</option><option>TECH100</option><option>FUTURE-X</option><option>DIGITAL GOLD</option></select></div>
+          <div class="form-group"><label>Tempo</label><select id="timeSelect"><option>30 segundos</option><option>1 minuto</option><option>5 minutos</option></select></div>
+          <button class="btn btn-primary" onclick="simulateTrade('alta')">📈 Simular Alta</button>
+          <button class="btn btn-danger" onclick="simulateTrade('baixa')">📉 Simular Baixa</button>
+          <div id="tradeResult" style="margin-top:1rem;"></div>
+          <div class="chart-container" id="chartOperacoes"></div>
+        </div>`;
+      renderChart();
+    }
+
+    let tradeChart;
+    function renderChart() {
+      if (tradeChart) tradeChart.destroy();
+      const options = {
+        series: [{ data: generateCandles(20) }],
+        chart: { type: 'candlestick', height: 300, background: '#1a1a1a', foreColor: '#f5f5f5' },
+        xaxis: { labels: { show: false } },
+        yaxis: { labels: { style: { colors: '#aaa' } } },
+        plotOptions: { candlestick: { colors: { upward: '#00c853', downward: '#e74c3c' } } },
+        tooltip: { enabled: false }
+      };
+      tradeChart = new ApexCharts(document.querySelector("#chartOperacoes"), options);
+      tradeChart.render();
+    }
+    function generateCandles(count) {
+      let data = [], price = 100;
+      for (let i = 0; i < count; i++) {
+        const open = price;
+        const close = open + (Math.random() * 10 - 5);
+        const high = Math.max(open, close) + Math.random() * 3;
+        const low = Math.min(open, close) - Math.random() * 3;
+        data.push({ x: i, y: [open.toFixed(2), high.toFixed(2), low.toFixed(2), close.toFixed(2)] });
+        price = close;
       }
+      return data;
+    }
+    function simulateTrade(direction) {
+      const asset = document.getElementById('assetSelect').value;
+      const result = Math.random() > 0.5 ? 'Acertou' : 'Errou';
+      document.getElementById('tradeResult').innerHTML = `<strong>${direction.toUpperCase()}</strong> em ${asset}: ${result}`;
+      const history = getHistory();
+      history.push({ time: new Date().toLocaleString(), asset, direction, result });
+      saveHistory(history);
+    }
 
-      function updateMyStoryAvatar() {
-        const profile = loadProfile();
-        const storyDiv = document.getElementById('myStoryAvatar');
-        if (storyDiv) {
-          storyDiv.innerHTML = getAvatarHtml(profile.avatar);
-        }
+    function renderHistorico(content) {
+      const history = getHistory();
+      content.innerHTML = `<div class="card"><h2>Histórico Bigodes777</h2>${history.length===0?'<p>Nenhuma operação.</p>': history.map(h=>`<p>${h.time} - ${h.asset} ${h.direction} → ${h.result}</p>`).join('')}</div>`;
+    }
+
+    function renderPerfil(content, user) {
+      content.innerHTML = `
+        <div class="card">
+          <h2>Editar Perfil</h2>
+          <div class="form-group"><label>Nome</label><input type="text" id="editName" value="${user.name}"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="editEmail" value="${user.email}"></div>
+          <div class="form-group"><label>Nova Senha</label><input type="password" id="editPass"></div>
+          <button class="btn btn-primary" onclick="updateProfile()">Salvar</button>
+        </div>`;
+    }
+    function updateProfile() {
+      const user = getCurrentUser();
+      const users = getUsers();
+      const idx = users.findIndex(u => u.id === user.id);
+      if (idx !== -1) {
+        users[idx].name = document.getElementById('editName').value || user.name;
+        users[idx].email = document.getElementById('editEmail').value || user.email;
+        const newPass = document.getElementById('editPass').value;
+        if (newPass) users[idx].password = newPass;
+        saveUsers(users);
+        saveCurrentUser(users[idx]);
+        alert('Perfil atualizado.');
+        renderPanel('perfil');
       }
+    }
 
-      // ----- MODAIS -----
-      function showCreatePostModal() {
-        const overlay = document.createElement('div');
-        overlay.className = 'modal-overlay';
-        overlay.innerHTML = `
-          <div class="modal">
-            <h3>Criar publicação</h3>
-            <input type="text" id="postCaption" placeholder="Legenda">
-            <input type="text" id="postLocation" placeholder="Localização">
-            <div style="display:flex; gap:1rem; justify-content:flex-end;">
-              <button id="cancelPost">Cancelar</button>
-              <button id="publishPost">Publicar</button>
-            </div>
-          </div>`;
-        document.body.appendChild(overlay);
-        document.getElementById('cancelPost').onclick = () => overlay.remove();
-        document.getElementById('publishPost').onclick = () => {
-          const caption = document.getElementById('postCaption').value.trim();
-          const location = document.getElementById('postLocation').value.trim();
-          if (!caption) return alert('Escreva uma legenda.');
-          const profile = loadProfile();
-          addPost({
-            username: profile.username,
-            avatar: profile.avatar,
-            caption,
-            location: location || 'Brasil',
-            likes: Math.floor(Math.random()*50),
-            timestamp: Date.now()
-          });
-          overlay.remove();
-        };
+    function renderConfig(content) {
+      content.innerHTML = `
+        <div class="card">
+          <h2>Configurações</h2>
+          <button class="btn btn-outline" onclick="toggleTheme()">Alternar Tema</button>
+        </div>`;
+    }
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+    }
+
+    function renderAdmin(content) {
+      const users = getUsers().filter(u => u.role !== 'admin');
+      content.innerHTML = `
+        <div class="card"><h2>Painel Admin Bigodes777</h2>
+        ${users.map(u => `
+          <div style="border-bottom:1px solid var(--border-dark); padding:0.5rem 0;">
+            <strong>${u.name}</strong> (@${u.username}) Saldo: R$${u.balance.toFixed(2)} ${u.blocked?'🚫 Bloqueado':''}
+            <button class="btn btn-outline" onclick="adminAddBalance(${u.id})">+100</button>
+            <button class="btn btn-outline" onclick="adminRemoveBalance(${u.id})">-100</button>
+            <button class="btn btn-outline" onclick="adminResetBalance(${u.id})">Reset</button>
+            <button class="btn btn-outline" onclick="adminToggleBlock(${u.id})">${u.blocked?'Desbloquear':'Bloquear'}</button>
+            <button class="btn btn-danger" onclick="adminDeleteUser(${u.id})">Excluir</button>
+          </div>`).join('')}
+        </div>`;
+    }
+
+    window.adminAddBalance = (id) => { modifyBalance(id, 100); };
+    window.adminRemoveBalance = (id) => { modifyBalance(id, -100); };
+    window.adminResetBalance = (id) => { setBalance(id, 0); };
+    function modifyBalance(id, amount) {
+      const users = getUsers();
+      const u = users.find(u => u.id === id);
+      if (u) { u.balance = Math.max(0, u.balance + amount); saveUsers(users); if (getCurrentUser().id === id) saveCurrentUser(u); renderPanel('admin'); }
+    }
+    function setBalance(id, value) {
+      const users = getUsers();
+      const u = users.find(u => u.id === id);
+      if (u) { u.balance = value; saveUsers(users); renderPanel('admin'); }
+    }
+    window.adminToggleBlock = (id) => {
+      const users = getUsers();
+      const u = users.find(u => u.id === id);
+      if (u) { u.blocked = !u.blocked; saveUsers(users); renderPanel('admin'); }
+    };
+    window.adminDeleteUser = (id) => {
+      if (confirm('Excluir usuário?')) {
+        let users = getUsers();
+        users = users.filter(u => u.id !== id);
+        saveUsers(users);
+        renderPanel('admin');
       }
+    };
 
-      function showEditProfileModal() {
-        const profile = loadProfile();
-        const overlay = document.createElement('div');
-        overlay.className = 'modal-overlay';
-        overlay.innerHTML = `
-          <div class="modal">
-            <h3>Editar Perfil</h3>
-            <label>Nome</label><input type="text" id="editName" value="${escapeHtml(profile.name)}">
-            <label>Usuário</label><input type="text" id="editUsername" value="${escapeHtml(profile.username)}">
-            <label>Bio</label><textarea id="editBio" rows="2">${escapeHtml(profile.bio)}</textarea>
-            <label>Link</label><input type="text" id="editLink" value="${escapeHtml(profile.link)}">
-            <label>Foto de perfil (URL)</label><input type="text" id="editAvatar" value="${escapeHtml(profile.avatar)}" placeholder="https://exemplo.com/foto.jpg">
-            <div style="display:flex; gap:1rem; justify-content:flex-end; margin-top:1rem;">
-              <button id="cancelEdit">Cancelar</button>
-              <button id="saveProfile">Salvar</button>
-            </div>
-          </div>`;
-        document.body.appendChild(overlay);
-        document.getElementById('cancelEdit').onclick = () => overlay.remove();
-        document.getElementById('saveProfile').onclick = () => {
-          const newProfile = {
-            ...profile,
-            name: document.getElementById('editName').value.trim() || profile.name,
-            username: document.getElementById('editUsername').value.trim() || profile.username,
-            bio: document.getElementById('editBio').value.trim(),
-            link: document.getElementById('editLink').value.trim(),
-            avatar: document.getElementById('editAvatar').value.trim()
-          };
-          saveProfile(newProfile);
-          updateMyStoryAvatar();
-          renderFeed();
-          renderProfileView();
-          overlay.remove();
-        };
+    // Sidebar menu clicks
+    document.getElementById('sidebarMenu').addEventListener('click', (e) => {
+      const item = e.target.closest('.menu-item');
+      if (item) {
+        const panel = item.dataset.panel;
+        if (panel) renderPanel(panel);
       }
+    });
 
-      // ----- NAVEGAÇÃO -----
-      function hideAllViews() {
-        [feedView, document.getElementById('exploreView'), document.getElementById('reelsView'), profileView, document.getElementById('messagesView')].forEach(v => {
-          if (v) { v.style.display = 'none'; v.classList.add('hidden'); }
-        });
-      }
-
-      function showView(viewId) {
-        hideAllViews();
-        const map = {
-          feed: feedView,
-          explore: document.getElementById('exploreView'),
-          reels: document.getElementById('reelsView'),
-          profile: profileView,
-          messages: document.getElementById('messagesView')
-        };
-        if (map[viewId]) {
-          map[viewId].style.display = (viewId==='explore')?'flex':'block';
-          map[viewId].classList.remove('hidden');
-        }
-        document.querySelectorAll('.nav-item[data-view]').forEach(i=>i.classList.remove('active'));
-        document.querySelectorAll(`.nav-item[data-view="${viewId}"]`).forEach(i=>i.classList.add('active'));
-        if (viewId==='profile') renderProfileView();
-      }
-
-      document.querySelectorAll('.nav-item[data-view]').forEach(el => el.addEventListener('click', ()=> showView(el.dataset.view)));
-      document.querySelectorAll('.mobile-nav-item[data-view]').forEach(el => el.addEventListener('click', ()=> showView(el.dataset.view)));
-      document.getElementById('createPostBtn').addEventListener('click', showCreatePostModal);
-      document.getElementById('editProfileBtn').addEventListener('click', showEditProfileModal);
-
-      // search bar
-      const searchHtml = document.createElement('div');
-      searchHtml.className = 'search-bar';
-      searchHtml.innerHTML = '<i class="fas fa-search"></i><input type="text" placeholder="Pesquisar...">';
-      document.getElementById('mainContent').insertBefore(searchHtml, document.getElementById('mainContent').firstChild);
-
-      // init
-      updateMyStoryAvatar();
-      renderFeed();
-      showView('feed');
-    })();
+    // Inicializa landing
+    if (getCurrentUser()) navigateTo('dashboard');
+    else navigateTo('landing');
   </script>
 </body>
 </html>
